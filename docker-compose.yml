@@ -1,0 +1,42 @@
+# LabSO Remoto
+#   docker compose up -d --build      construir y arrancar
+#   docker compose logs -f            ver el registro de ejecuciones
+#   docker compose down               detener
+services:
+  labso:
+    build: .
+    image: labso-remoto
+    container_name: labso-remoto
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+    environment:
+      LABSO_TIEMPO_EJECUCION: "5"     # segundos por defecto
+      LABSO_TIEMPO_MAX: "30"          # tope que puede pedir la página
+      LABSO_MAX_PROCESOS: "32"        # procesos por usuario sandbox (fork bomb)
+      LABSO_MAX_SALIDA: "65536"       # bytes de salida que se devuelven
+
+    # --- Límites del contenedor (cgroups) ---
+    mem_limit: 2g          # memoria total para todos los programas
+    memswap_limit: 2g      # sin swap extra
+    cpus: 2.0              # núcleos de CPU como máximo
+    pids_limit: 512        # procesos/hilos en total, segunda barrera ante una fork bomb
+
+    # --- Endurecimiento ---
+    read_only: true        # el sistema de archivos de la imagen no se puede modificar
+    tmpfs:
+      - /trabajos:size=512m,mode=711,exec   # "exec": permite ejecutar el binario nativo x86-64
+      - /tmp:size=64m
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETUID        # cambiar al usuario sandbox
+      - SETGID
+      - KILL          # matar los procesos de los programas
+      - CHOWN         # dar el directorio de trabajo al usuario sandbox
+      - DAC_OVERRIDE  # borrar los archivos que dejan los programas
+      - FOWNER
+      - NET_ADMIN     # aplicar la regla de iptables al arrancar
+    security_opt:
+      - no-new-privileges:true

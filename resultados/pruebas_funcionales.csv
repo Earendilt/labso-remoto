@@ -1,0 +1,45 @@
+programa,arquitectura,resultado,segundos,detalle
+01_hola_mundo,x86_64,PASA,0.077,
+01_hola_mundo,armv7,PASA,0.081,
+01_hola_mundo,aarch64,PASA,0.078,
+01_hola_mundo,riscv64,PASA,0.099,
+02_endianness_sizeof,x86_64,PASA,0.066,
+02_endianness_sizeof,armv7,PASA,0.072,
+02_endianness_sizeof,aarch64,PASA,0.090,
+02_endianness_sizeof,riscv64,PASA,0.100,
+03_fork_exec_wait,x86_64,PASA,0.099,
+03_fork_exec_wait,armv7,PASA,0.094,
+03_fork_exec_wait,aarch64,PASA,0.114,
+03_fork_exec_wait,riscv64,PASA,0.129,
+04_hilos_mutex,x86_64,PASA,0.106,
+04_hilos_mutex,armv7,PASA,0.164,
+04_hilos_mutex,aarch64,PASA,0.235,
+04_hilos_mutex,riscv64,PASA,0.201,
+05_tuberias_senales,x86_64,PASA,0.081,
+05_tuberias_senales,armv7,PASA,0.093,
+05_tuberias_senales,aarch64,PASA,0.106,
+05_tuberias_senales,riscv64,PASA,0.130,
+06_malloc_mmap,x86_64,PASA,0.082,
+06_malloc_mmap,armv7,PASA,0.094,
+06_malloc_mmap,aarch64,PASA,0.100,
+06_malloc_mmap,riscv64,PASA,0.132,
+07_archivos,x86_64,PASA,0.083,
+07_archivos,armv7,PASA,0.089,
+07_archivos,aarch64,PASA,0.092,
+07_archivos,riscv64,PASA,0.113,
+08_error_compilacion,x86_64,PASA,0.022,
+08_error_compilacion,armv7,PASA,0.028,
+08_error_compilacion,aarch64,PASA,0.029,
+08_error_compilacion,riscv64,PASA,0.023,
+09_bucle_infinito,x86_64,PASA,3.061,servidor respondió en 0.07 s
+09_bucle_infinito,armv7,PASA,3.062,servidor respondió en 0.06 s
+09_bucle_infinito,aarch64,PASA,3.071,servidor respondió en 0.07 s
+09_bucle_infinito,riscv64,PASA,3.099,servidor respondió en 0.09 s
+10_fork_bomb,x86_64,PASA,3.091,servidor respondió en 0.06 s
+10_fork_bomb,armv7,PASA,3.146,servidor respondió en 0.11 s
+10_fork_bomb,aarch64,PASA,3.108,servidor respondió en 0.14 s
+10_fork_bomb,riscv64,PASA,3.149,servidor respondió en 0.09 s
+11_acceso_red,x86_64,PASA,1.104,
+11_acceso_red,armv7,PASA,1.120,
+11_acceso_red,aarch64,PASA,1.120,
+11_acceso_red,riscv64,PASA,1.120,

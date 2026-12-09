@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabSO Remoto · Laboratorio multiarquitectura</title>
+  <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div>
+      <h1>LabSO Remoto</h1>
+      <p>Escribe un programa en C, elige la arquitectura y míralo correr con QEMU.</p>
+    </div>
+    <div id="estado-servidor" class="estado">Conectando…</div>
+  </header>
+
+  <main class="contenedor">
+    <section class="panel panel-editor">
+      <div class="barra">
+        <label>Ejemplo
+          <select id="ejemplos"><option value="">— Elegir un ejemplo —</option></select>
+        </label>
+        <label>Límite de tiempo
+          <select id="limite">
+            <option value="5" selected>5 s</option>
+            <option value="10">10 s</option>
+            <option value="20">20 s</option>
+            <option value="30">30 s</option>
+          </select>
+        </label>
+      </div>
+
+      <fieldset class="arquitecturas" id="arquitecturas">
+        <legend>Arquitectura</legend>
+      </fieldset>
+
+      <div class="editor">
+        <pre class="numeros" id="numeros" aria-hidden="true">1</pre>
+        <textarea id="codigo" spellcheck="false" autocomplete="off"
+                  aria-label="Código en C"></textarea>
+      </div>
+
+      <details class="entrada">
+        <summary>Entrada estándar (stdin)</summary>
+        <textarea id="entrada" rows="3" placeholder="Texto que leerá el programa con scanf, fgets…"></textarea>
+      </details>
+
+      <div class="acciones">
+        <button id="btn-ejecutar" class="primario">▶ Compilar y ejecutar</button>
+        <button id="btn-todas">Ejecutar en las 4 arquitecturas</button>
+        <span class="atajo">Ctrl + Enter</span>
+      </div>
+    </section>
+
+    <section class="panel panel-resultado" id="resultado" aria-live="polite">
+      <div class="vacio">
+        <h2>Resultado</h2>
+        <p>Aquí verás los mensajes del compilador, la salida del programa y los tiempos.</p>
+        <p>Prueba el ejemplo <strong>Endianness, tamaños de tipos y signo de char</strong>
+           con “Ejecutar en las 4 arquitecturas” para comparar ARMv7 con las de 64 bits.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    Universidad de Antioquia · Facultad de Ingeniería · Sistemas Operativos y Laboratorio
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
